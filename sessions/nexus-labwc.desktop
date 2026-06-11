@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=NeXuS labwc
+Comment=NeXuS developer session — labwc + DankMaterialShell
+Exec=labwc
+Type=Application
+DesktopNames=labwc:wlroots

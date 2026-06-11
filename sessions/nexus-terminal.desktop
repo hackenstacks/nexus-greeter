@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=NeXuS Terminal
+Comment=Cage + Foot — fullscreen terminal session
+Exec=cage -- foot
+Type=Application
+DesktopNames=nexus-terminal

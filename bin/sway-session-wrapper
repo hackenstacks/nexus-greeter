@@ -1,0 +1,23 @@
+#!/bin/sh
+# Session wrapper called by tuigreet before launching any Wayland session.
+# Only sets PATH and renderer hints — desktop-specific vars (XDG_CURRENT_DESKTOP,
+# XDG_SESSION_TYPE) are set by tuigreet per-session and must not be overridden here.
+
+# Intel Sandy Bridge (E6520): labwc and start-hyprland need explicit crocus driver
+# crocus is Mesa's Gallium driver for Sandy Bridge — i965 was removed in Mesa 23+
+case "${1##*/}" in
+  labwc|start-hyprland|uwsm) export MESA_LOADER_DRIVER_OVERRIDE=crocus ;;
+esac
+export MOZ_ENABLE_WAYLAND=1
+export QT_QPA_PLATFORM=wayland
+export SDL_VIDEODRIVER=wayland
+export CLUTTER_BACKEND=wayland
+export PATH="$HOME/.nix-profile/bin:$HOME/.local/bin:$PATH"
+
+# Ensure fontconfig cache is ready before any compositor starts.
+# Without this labwc fails to initialize fonts and crashes back to login.
+fc-cache -f > /tmp/fc-cache.log 2>&1
+
+# Log compositor output for debugging — check /tmp/compositor-<name>.log
+_session_name="${1##*/}"
+exec "$@" >> "/tmp/compositor-${_session_name}.log" 2>&1

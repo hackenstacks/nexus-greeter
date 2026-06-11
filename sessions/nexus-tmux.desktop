@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=NeXuS tmux
+Comment=Bare metal tmux session
+Exec=tmux new-session -A -s nexus
+Type=Application
+DesktopNames=nexus-tmux

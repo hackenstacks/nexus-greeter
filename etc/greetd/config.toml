@@ -1,0 +1,6 @@
+[terminal]
+vt = 2
+
+[default_session]
+command = "tuigreet --time --remember --remember-session --asterisks --greet-align center --sessions /usr/share/wayland-sessions --session-wrapper /home/user/.local/bin/sway-session-wrapper --width 60 --window-padding 1 --container-padding 2 --theme 'border=Red;text=White;time=Yellow;greet=Yellow;prompt=Yellow;input=White;action=Red;button=Yellow;container=Black' --debug /tmp/tuigreet.log"
+user = "greeter"
